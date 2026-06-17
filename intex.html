@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a6b 50%, #0d2444 100%);
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .page-wrapper {
+            width: 100%;
+            max-width: 1120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        /* STARS BACKGROUND */
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle linear infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.2;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.3);
+            }
+        }
+
+        /* LEFT SIDE */
+        .left-side {
+            flex: 1;
+            max-width: 680px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .left-side h3 {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 18px;
+            font-weight: 400;
+            margin-bottom: 8px;
+        }
+
+        .left-side h1 {
+            color: #4da6ff;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .left-side .underline {
+            width: 50px;
+            height: 3px;
+            background: #4da6ff;
+            border-radius: 2px;
+            margin-bottom: 20px;
+        }
+
+        .left-side p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        /* FEATURE ICONS */
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(77, 166, 255, 0.15);
+            border: 1px solid rgba(77, 166, 255, 0.3);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        /* RIGHT SIDE */
+        .right-side {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* LOGIN CARD */
+        .login-card {
+            background: white;
+            border-radius: 24px;
+            padding: 48px 44px;
+            width: 420px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-circle {
+            width: 72px;
+            height: 72px;
+            background: #eef4ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin: 0 auto 20px;
+        }
+
+        .login-card h2 {
+            text-align: center;
+            color: #1a1a2e;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .login-card .subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            background: #f5f5f5;
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 24px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 9px;
+            border-radius: 9px;
+            border: none;
+            background: transparent;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            cursor: pointer;
+            color: #888;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .tab.active {
+            background: white;
+            color: #1a3a6b;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* INPUT */
+        .input-wrap {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .input-wrap .i-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            color: #bbb;
+        }
+
+        .input-wrap input {
+            width: 100%;
+            padding: 13px 16px 13px 42px;
+            border: 1.5px solid #e5e5e5;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            outline: none;
+            color: #333;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+
+        .input-wrap input:focus {
+            border-color: #1a3a6b;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(26, 58, 107, 0.08);
+        }
+
+        .show-pass {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 16px;
+            color: #bbb;
+        }
+
+        /* REMEMBER & FORGOT */
+        .row-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #555;
+            cursor: pointer;
+        }
+
+        .remember input {
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+        }
+
+        .forgot-link {
+            color: #1a3a6b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        /* LOGIN BUTTON */
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #1a3a6b, #2563eb);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .divider {
+            text-align: center;
+            color: #ccc;
+            font-size: 13px;
+            margin: 16px 0;
+            position: relative;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 42%;
+            height: 1px;
+            background: #eee;
+        }
+
+        .divider::before {
+            left: 0;
+        }
+
+        .divider::after {
+            right: 0;
+        }
+
+        /* HINT */
+        .hint-box {
+            background: #f0f7ff;
+            border: 1px solid #cce0ff;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 11.5px;
+            color: #1a3a6b;
+            text-align: center;
+            margin-top: 14px;
+            line-height: 1.8;
+        }
+
+        /* SHAKE */
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20% {
+                transform: translateX(-8px);
+            }
+
+            40% {
+                transform: translateX(8px);
+            }
+
+            60% {
+                transform: translateX(-8px);
+            }
+
+            80% {
+                transform: translateX(8px);
+            }
+        }
+
+        .shake {
+            animation: shake 0.5s ease;
+        }
+
+        @media (max-width: 900px) {
+            body {
+                flex-direction: column;
+            }
+
+            .left-side {
+                padding: 30px;
+            }
+
+            .left-side h1 {
+                font-size: 28px;
+            }
+
+            .right-side {
+                padding: 20px;
+            }
+
+            .login-card {
+                width: 100%;
+                max-width: 420px;
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- STARS -->
+    <div class="stars" id="starsContainer"></div>
+
+    <div class="page-wrapper">
+
+        <!-- LEFT SIDE -->
+        <div class="left-side">
+            <h3>Welcome to</h3>
+            <h1>Student Portal</h1>
+            <div class="underline"></div>
+            <p>Your gateway to learning,<br>growth and success.</p>
+
+            <div class="features">
+                <div class="feature-item">
+                    <div class="feature-icon">🖥️</div>
+                    <span>My Dashboard</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📅</div>
+                    <span>My Schedule</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <span>Progress</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🏆</div>
+                    <span>Achievements</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE — LOGIN CARD -->
+        <div class="right-side">
+            <div class="login-card" id="loginBox">
+                <div class="logo-circle">🎓</div>
+                <h2>Welcome Back!</h2>
+                <p class="subtitle">Login to access your account</p>
+
+                <!-- TABS -->
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab(this,'student')">Student</button>
+                    <button class="tab" onclick="switchTab(this,'admin')">Admin</button>
+                </div>
+
+                <!-- USERNAME -->
+                <div class="input-wrap">
+                    <span class="i-icon">👤</span>
+                    <input type="text" id="regNo" placeholder="Username (Roll No)" />
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="input-wrap">
+                    <span class="i-icon">🔒</span>
+                    <input type="password" id="password" placeholder="Password" id="passInput" />
+                    <span class="show-pass" onclick="togglePass()">👁️</span>
+                </div>
+
+                <!-- OPTIONS -->
+                <div class="row-options">
+                    <label class="remember">
+                        <input type="checkbox" /> Remember Me
+                    </label>
+                    <a href="#" class="forgot-link">Forgot Password?</a>
+                </div>
+
+                <!-- LOGIN BUTTON -->
+                <button class="btn-login" id="loginBtn" onclick="handleLogin()">Login</button>
+
+                <!-- HINT -->
+                <div class="hint-box">
+                    💡 Student: Roll No + password (e.g. 25IT001 / abishek001)<br>
+                    🔑 Admin: ADMIN / admin@123
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generate stars
+        const starsContainer = document.getElementById('starsContainer');
+        for (let i = 0; i < 80; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            const size = Math.random() * 3 + 1;
+            star.style.cssText = `
+        width: ${size}px; height: ${size}px;
+        left: ${Math.random() * 100}%;
+        top: ${Math.random() * 100}%;
+        animation-duration: ${Math.random() * 3 + 2}s;
+        animation-delay: ${Math.random() * 3}s;
+      `;
+            starsContainer.appendChild(star);
+        }
+
+        function switchTab(el, type) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('regNo').placeholder =
+                type === 'admin' ? 'Admin ID (ADMIN)' : 'Username (Roll No)';
+        }
+
+        function togglePass() {
+            const p = document.getElementById('password');
+            p.type = p.type === 'password' ? 'text' : 'password';
+        }
+
+        const students = {
+            "25IT001": { password: "abishek001", name: "ABISHEK S" },
+            "25IT002": { password: "afshana002", name: "AFSHANA M" },
+            "25IT003": { password: "arunkumar003", name: "ARUN KUMAR G" },
+            "25IT004": { password: "dharani004", name: "DHARANI R" },
+            "25IT005": { password: "dharanish005", name: "DHARANISH BALA S" },
+            "25IT006": { password: "dharanitharan006", name: "DHARANITHARAN S" },
+            "25IT007": { password: "dheena007", name: "DHEENADHAYALAN P" },
+            "25IT008": { password: "dhivya008", name: "DHIVYADHARSHINI M" },
+            "25IT009": { password: "gokul009", name: "GOKUL ESWAR R" },
+            "25IT010": { password: "gokulr010", name: "GOKUL R" },
+            "25IT011": { password: "gokulraj011", name: "GOKULRAJ K" },
+            "25IT012": { password: "gracy012", name: "GRACY M" },
+            "25IT013": { password: "harini013", name: "HARINI J" },
+            "25IT014": { password: "haripriya014", name: "HARIPRIYA P" },
+            "25IT015": { password: "harish015", name: "HARISH C" },
+            "25IT016": { password: "hemapriya016", name: "HEMA PRIYA S" },
+            "25IT017": { password: "janani017", name: "JANANI R" },
+            "25IT018": { password: "janarthan018", name: "JANARTHAN M" },
+            "25IT019": { password: "kanmani019", name: "KANMANI M" },
+            "25IT020": { password: "keerthana020", name: "KEERTHANA B" },
+            "25IT021": { password: "keshav021", name: "KESHAVNATHAN S" },
+            "25IT022": { password: "kiran022", name: "KIRAN KUMAR S" },
+            "25IT023": { password: "logesh023", name: "LOGESH S" },
+            "25IT024": { password: "logeshv024", name: "LOGESH V" },
+            "25IT025": { password: "mega025", name: "MEGAVARSHINI G" },
+            "25IT026": { password: "mekala026", name: "MEKALA R" },
+            "25IT027": { password: "mithra027", name: "MITHRA R" },
+            "25IT028": { password: "naseer028", name: "MOHAMED NASEER M" },
+            "25IT029": { password: "monikka029", name: "MONIKKA A" },
+            "25IT030": { password: "nandha030", name: "NANDHA KESHAV R" },
+            "25IT031": { password: "nandhitha031", name: "NANDHITHA R" },
+            "25IT032": { password: "nava032", name: "NAVANITHAN S" },
+            "25IT033": { password: "nithish033", name: "NITHISH P" },
+            "25IT034": { password: "nivash034", name: "NIVASH M" },
+            "25IT035": { password: "olirmathi035", name: "OLIRMATHI S P" },
+            "25IT036": { password: "pandiyan036", name: "PANDIYAN R" },
+            "25IT037": { password: "perarasu037", name: "PERARASU K" },
+            "25IT038": { password: "poorna038", name: "POORNA S" },
+            "25IT039": { password: "preethi039", name: "PREETHI R" },
+            "25IT041": { password: "priyadhar041", name: "PRIYADHARSHINI S" },
+            "25IT042": { password: "priyathar042", name: "PRIYATHARSHIKA M" },
+            "25IT043": { password: "pugaz043", name: "PUGAZHENDHIRAN D" },
+            "25IT044": { password: "ragul044", name: "RAGUL R" },
+            "25IT045": { password: "ranjith045", name: "RANJITH KUMAR K" },
+            "25IT046": { password: "rohith046", name: "ROHITH V" },
+            "25IT047": { password: "sakthi047", name: "SAKTHI S" },
+            "25IT048": { password: "sandhosh048", name: "SANDHOSH S" },
+            "25IT049": { password: "sanjay049", name: "SANJAY S" },
+            "25IT050": { password: "sanjeevi050", name: "SANJEEVI V" },
+            "25IT051": { password: "sanuya051", name: "SANUYA S" },
+            "25IT052": { password: "santhosh052", name: "SANTHOSH M" },
+            "25IT053": { password: "subha053", name: "SUBHAHARINI SRI K V" },
+            "25IT054": { password: "thamara054", name: "THAMARAISELVI G" },
+            "25IT055": { password: "thanishka055", name: "THANISHKA N" },
+            "25IT056": { password: "thava056", name: "THAVAMANI S" },
+            "25IT057": { password: "valli057", name: "VALLISWARAN M" },
+            "25IT058": { password: "vyshnavi058", name: "VYSHNAVI R" },
+            "25IT059": { password: "yoga059", name: "YOGAPRIYAN M" },
+            "ADMIN": { password: "admin@123", name: "CLASS ADVISOR", role: "admin" },
+        };
+
+        function handleLogin() {
+            const reg = document.getElementById('regNo').value.trim().toUpperCase();
+            const pass = document.getElementById('password').value.trim();
+            const btn = document.getElementById('loginBtn');
+            const box = document.getElementById('loginBox');
+
+            btn.textContent = 'Checking...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                if (students[reg] && students[reg].password === pass) {
+                    const isAdmin = students[reg].role === 'admin';
+                    btn.textContent = '✅ Welcome!';
+                    localStorage.setItem('loggedStudent', reg);
+                    localStorage.setItem('loggedName', students[reg].name);
+                    localStorage.setItem('loggedRole', isAdmin ? 'admin' : 'student');
+                    localStorage.setItem('viewStudent', reg);
+                    setTimeout(() => {
+                        window.location.href = isAdmin ? 'dashboard.html' : 'profile.html';
+                    }, 800);
+                } else {
+                    btn.textContent = 'Login';
+                    btn.disabled = false;
+                    box.classList.add('shake');
+                    setTimeout(() => box.classList.remove('shake'), 600);
+                    document.getElementById('password').value = '';
+                    document.getElementById('password').placeholder = '❌ Wrong credentials!';
+                    setTimeout(() => {
+                        document.getElementById('password').placeholder = 'Password';
+                    }, 2000);
+                }
+            }, 1000);
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Enter') handleLogin();
+        });
+    </script>
+</body>
+
+</html>

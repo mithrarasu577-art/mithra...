@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Student Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            color: #172a45;
+            display: flex;
+            background: linear-gradient(180deg, #e8f1ff 0%, #f8fbff 100%);
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 260px;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #07305b 0%, #104a87 100%);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            box-shadow: 4px 0 28px rgba(8, 33, 76, 0.18);
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 28px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .sidebar-logo .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: #4da6ff;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 12px 30px rgba(77, 166, 255, 0.22);
+        }
+
+        .sidebar-logo span {
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+
+        .sidebar-menu {
+            flex: 1;
+            padding: 24px 0;
+            overflow-y: auto;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 24px;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            border-left: 4px solid transparent;
+            border-radius: 0 18px 18px 0;
+        }
+
+        .menu-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            transform: translateX(2px);
+        }
+
+        .menu-item.active {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            border-left-color: #7cc1ff;
+            font-weight: 600;
+        }
+
+        .menu-item .m-icon {
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            padding: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .logout-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 16px;
+            transition: all 0.2s ease;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .logout-item:hover {
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffccd5;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            margin-left: 260px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* TOPBAR */
+        .topbar {
+            padding: 22px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(16, 74, 135, 0.08);
+        }
+
+        .topbar h2 {
+            color: #102a4a;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 260px;
+            background: #f4f8ff;
+            border: 1px solid #dce7fb;
+            border-radius: 14px;
+            padding: 10px 14px;
+            color: #6b7a96;
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: #223547;
+        }
+
+        .topbar-chip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            background: #ffffff;
+            border: 1px solid #e8effb;
+            border-radius: 999px;
+            box-shadow: 0 10px 30px rgba(15, 64, 117, 0.08);
+            color: #32415c;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .content {
+            padding: 28px 30px 32px;
+            display: grid;
+            gap: 24px;
+        }
+
+        /* STAT CARDS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 24px 22px;
+            box-shadow: 0 18px 45px rgba(14, 56, 118, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            text-align: center;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 22px 60px rgba(14, 56, 118, 0.12);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(77, 166, 255, 0.12);
+            color: #1a3a6b;
+            font-size: 24px;
+            margin: 0 auto 16px;
+        }
+
+        .stat-num {
+            font-size: 32px;
+            font-weight: 700;
+            color: #0b2446;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #6a7b94;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .analytics-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 26px;
+            box-shadow: 0 20px 50px rgba(14, 56, 118, 0.08);
+        }
+
+        .analytics-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .analytics-header h3 {
+            color: #102a4a;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .analytics-header span {
+            font-size: 13px;
+            color: #6a7b94;
+        }
+
+        .analytics-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .analytics-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 20px;
+            border-radius: 18px;
+            background: #f6fbff;
+        }
+
+        .analytics-item strong {
+            color: #102a4a;
+            font-size: 16px;
+        }
+
+        .analytics-item small {
+            color: #5b6e8e;
+            font-size: 13px;
+        }
+
+        .traffic-chart {
+            min-height: 260px;
+            border-radius: 20px;
+            background: linear-gradient(180deg, rgba(77, 166, 255, 0.16), rgba(255, 255, 255, 0.7));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #627a9a;
+            font-size: 14px;
+            font-style: italic;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            margin-bottom: 0;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .search-wrap .s-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 15px;
+            color: #a1afc9;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 13px 16px 13px 38px;
+            border-radius: 14px;
+            border: 1px solid #e8effe;
+            background: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            outline: none;
+            color: #223547;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .search-box:focus {
+            border-color: #4da6ff;
+            box-shadow: 0 0 0 8px rgba(77, 166, 255, 0.12);
+        }
+
+        .filter-select {
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid #e8effe;
+            background: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            outline: none;
+            cursor: pointer;
+            color: #32415c;
+            min-width: 150px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(14, 56, 118, 0.06);
+            overflow-x: auto;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card-header h3 {
+            color: #102a4a;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .card-header span {
+            color: #6a7b94;
+            font-size: 13px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        thead tr {
+            background: #f5f9ff;
+        }
+
+        th {
+            color: #4c6d9f;
+            padding: 14px 16px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+            border-bottom: 1px solid #eef3fb;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 16px;
+            text-align: center;
+            font-size: 13px;
+            color: #4f5f78;
+            border-bottom: 1px solid #f1f5fb;
+            transition: background 0.2s ease;
+            white-space: nowrap;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: #f8fbff;
+        }
+
+        .name-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .table-photo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #e8f1ff;
+            background: #eef4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .name-text {
+            font-weight: 600;
+            color: #223547;
+            font-size: 13px;
+        }
+
+        .grade-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .grade-Aplus {
+            background: #d9f6ed;
+            color: #1d8d5a;
+        }
+
+        .grade-A {
+            background: #e7f3f9;
+            color: #2271b8;
+        }
+
+        .grade-Bplus {
+            background: #fff6e5;
+            color: #c27f11;
+        }
+
+        .grade-B {
+            background: #fff3ec;
+            color: #c15b35;
+        }
+
+        .grade-Cplus {
+            background: #ffe7e8;
+            color: #c6313a;
+        }
+
+        .grade-D {
+            background: #f2ecfb;
+            color: #6f4fa5;
+        }
+
+        .view-btn {
+            padding: 8px 18px;
+            background: linear-gradient(135deg, #1a3a6b, #2563eb);
+            color: #ffffff;
+            border: none;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .view-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 32px rgba(37, 99, 235, 0.22);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 50px 0;
+            color: #7b8ca2;
+            font-size: 15px;
+        }
+
+        @media (max-width: 1080px) {
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                min-height: auto;
+                box-shadow: none;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .topbar {
+                padding: 18px 20px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-bar,
+            .search-box,
+            .filter-select {
+                width: 100%;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            thead tr {
+                display: none;
+            }
+
+            table,
+            tbody,
+            tr,
+            td {
+                display: block;
+                width: 100%;
+            }
+
+            td {
+                text-align: left;
+                padding-left: 50%;
+                position: relative;
+            }
+
+            td::before {
+                position: absolute;
+                left: 16px;
+                width: 45%;
+                white-space: nowrap;
+                font-weight: 700;
+                color: #44536d;
+            }
+
+            td:nth-of-type(1)::before {
+                content: 'S.No';
+            }
+
+            td:nth-of-type(2)::before {
+                content: 'Photo';
+            }
+
+            td:nth-of-type(3)::before {
+                content: 'Roll No';
+            }
+
+            td:nth-of-type(4)::before {
+                content: 'Reg No';
+            }
+
+            td:nth-of-type(5)::before {
+                content: 'Student Name';
+            }
+
+            td:nth-of-type(6)::before {
+                content: 'DOB';
+            }
+
+            td:nth-of-type(7)::before {
+                content: 'Internal 1';
+            }
+
+            td:nth-of-type(8)::before {
+                content: 'Internal 2';
+            }
+
+            td:nth-of-type(9)::before {
+                content: 'Record';
+            }
+
+            td:nth-of-type(10)::before {
+                content: 'Total';
+            }
+
+            td:nth-of-type(11)::before {
+                content: 'Average';
+            }
+
+            td:nth-of-type(12)::before {
+                content: 'Grade';
+            }
+
+            td:nth-of-type(13)::before {
+                content: 'Gender';
+            }
+
+            td:nth-of-type(14)::before {
+                content: 'Profile';
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BLOCK STUDENTS -->
+    <script>
+        if (localStorage.getItem('loggedRole') !== 'admin') {
+            window.location.href = 'profile.html';
+        }
+    </script>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">🎓</div>
+            <span>Student Portal</span>
+        </div>
+
+        <div class="sidebar-menu">
+            <a class="menu-item active" href="dashboard.html">
+                <span class="m-icon">🏠</span> Dashboard
+            </a>
+            <a class="menu-item" href="profile.html">
+                <span class="m-icon">👤</span> Profile
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="logout-item" onclick="logout()">
+                <span class="m-icon">🚪</span> Logout
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+            <h2>Academic Dashboard</h2>
+            <div class="topbar-right">
+                <div class="search-bar">
+                    🔍 <input type="text" placeholder="Search anything..." id="topSearch" oninput="filterTable()" />
+                </div>
+                <div class="topbar-chip" id="adminGreet">👋 Admin</div>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+
+            <!-- STATS -->
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-icon">🎓</div>
+                    <div class="stat-num" id="totalStudents">0</div>
+                    <div class="stat-label">Total Students</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-num" id="totalAplus">0</div>
+                    <div class="stat-label">Students Above 90%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👩</div>
+                    <div class="stat-num" id="totalFemale">0</div>
+                    <div class="stat-label">Female Students</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👦</div>
+                    <div class="stat-num" id="totalMale">0</div>
+                    <div class="stat-label">Male Students</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-num" id="classAvg">0</div>
+                    <div class="stat-label">Class Average</div>
+                </div>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <div class="analytics-header">
+                        <h3>Academic Analytics</h3>
+                        <span>Performance snapshot</span>
+                    </div>
+                    <div class="analytics-list">
+                        <div class="analytics-item">
+                            <strong>Attendance Rate</strong>
+                            <small>94.7%</small>
+                        </div>
+                        <div class="analytics-item">
+                            <strong>On-Time Submissions</strong>
+                            <small>87%</small>
+                        </div>
+                        <div class="analytics-item">
+                            <strong>Pass Rate</strong>
+                            <small>98%</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="analytics-card">
+                    <div class="analytics-header">
+                        <h3>Performance Overview</h3>
+                        <span>Class-level achievement summary</span>
+                    </div>
+                    <div class="analytics-list">
+                        <div class="analytics-item">
+                            <strong>Highest Total</strong>
+                            <small id="highestScore">0</small>
+                        </div>
+                        <div class="analytics-item">
+                            <strong>Lowest Total</strong>
+                            <small id="lowestScore">0</small>
+                        </div>
+                        <div class="analytics-item">
+                            <strong>Average Score</strong>
+                            <small id="averageScore">0</small>
+                        </div>
+                        <div class="analytics-item">
+                            <strong>Top Performer</strong>
+                            <small id="topStudent">—</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TOOLBAR -->
+            <div class="toolbar">
+                <div class="search-wrap">
+                    <span class="s-icon">🔍</span>
+                    <input class="search-box" id="searchBox" type="text" placeholder="Search student name or roll no..."
+                        oninput="filterTable()" />
+                </div>
+                <select class="filter-select" id="gradeFilter" onchange="filterTable()">
+                    <option value="">All Grades</option>
+                    <option value="A+">A+</option>
+                    <option value="A">A</option>
+                    <option value="B+">B+</option>
+                    <option value="B">B</option>
+                    <option value="C+">C+</option>
+                    <option value="D">D</option>
+                </select>
+                <select class="filter-select" id="genderFilter" onchange="filterTable()">
+                    <option value="">All Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+
+            <!-- TABLE -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Student Marks Sheet</h3>
+                    <span id="showingCount">Showing all students</span>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Photo</th>
+                            <th>Roll No</th>
+                            <th>Reg No</th>
+                            <th>Student Name</th>
+                            <th>Date of Birth</th>
+                            <th>Internal 1</th>
+                            <th>Internal 2</th>
+                            <th>Record</th>
+                            <th>Total(/100)</th>
+                            <th>Average</th>
+                            <th>Grade</th>
+                            <th>Gender</th>
+                            <th>Profile</th>
+                        </tr>
+                    </thead>
+                    <tbody id="marksBody"></tbody>
+                </table>
+                <div id="noResults" class="no-results" style="display:none;">
+                    😔 No students found.
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>
